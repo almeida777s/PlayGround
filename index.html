@@ -22,7 +22,7 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight
 addEventListener('resize',resize);resize();
 addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();if(e.code==='Space'||e.code==='ArrowUp')throwSnack();});
 addEventListener('keyup',e=>keys[e.code]=false);
-function bind(id,code){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.prevent.preventDefault();keys[code]=true;if(code==='throw')throwSnack()});el.addEventListener('pointerup',()=>keys[code]=false);el.addEventListener('pointercancel',()=>keys[code]=false)}
+function bind(id,code){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='throw')throwSnack()});el.addEventListener('pointerup',()=>keys[code]=false);el.addEventListener('pointercancel',()=>keys[code]=false)}
 bind('left','ArrowLeft');bind('right','ArrowRight');bind('throw','throw');
 startBtn.onclick=()=>{overlay.classList.add('hidden');startGame()};
 function startGame(){playing=true;time=60;score=0;combo=1;comboTimer=0;spawnTimer=.5;projectiles=[];enemies=[];particles=[];player.x=W/2;player.vx=0;last=performance.now();requestAnimationFrame(loop)}
